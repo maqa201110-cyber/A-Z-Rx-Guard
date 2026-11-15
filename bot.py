@@ -85,6 +85,10 @@ _APK_KANAL_ID = -1004299694640         # APK-OBB-CONFİG yükleme kanalı
 TEST_KANAL_ID = -1003788921873         # 🧪 Bot test kanalı
 SAHIP_KANAL_ID = -1004463468496        # 👑 Sahip kontrol kanalı
 MEDYA_ARSIV_KANAL_ID = -1004479240363  # 🗂️ Fotoğraf/video arşiv kanalı
+AUTO_REACTION_CHANNEL_ID = -1003761203008
+# Telegram Bot API'nin standart tepki olarak kabul ettiği seçimler.
+# ❤️, API'nin kullandığı eşdeğer biçim olan ❤ şeklinde gönderilir.
+AUTO_REACTION_EMOJIS = ('❤', '😘', '🖕', '🗿', '🥰', '😍', '🤩', '🫡', '😎')
 TR_SAAT = datetime.timezone(datetime.timedelta(hours=4))
 
 # ── Bildirim ayarları (ayarlar.json) ────────────────────────
@@ -5486,6 +5490,19 @@ async def grup_ve_kanal_mesaj_yonet(update: Update, context: ContextTypes.DEFAUL
 
     if update.channel_post:
         channel_post = update.channel_post
+        if channel_post.chat_id == AUTO_REACTION_CHANNEL_ID:
+            try:
+                await context.bot.set_message_reaction(
+                    chat_id=AUTO_REACTION_CHANNEL_ID,
+                    message_id=channel_post.message_id,
+                    reaction=random.choice(AUTO_REACTION_EMOJIS),
+                )
+            except Exception:
+                logger.warning(
+                    "Otomatik tepki bırakılamadı (kanal %s, mesaj %s).",
+                    AUTO_REACTION_CHANNEL_ID,
+                    channel_post.message_id,
+                )
         # ── Fotoğraf/video arşiv kanalı ─────────────────────────
         if channel_post.chat_id == MEDYA_ARSIV_KANAL_ID:
             if await _medya_arsiv_kanal_isle(context, channel_post):
