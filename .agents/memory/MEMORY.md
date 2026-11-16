@@ -1,1 +1,2 @@
 - [Siber security navigation](siber-security-navigation.md) — keep security tools in PRO Araçlar; OSINT stays passive and focused on public assets.
+- [CPM King Rank repository](cpm-king-rank.md) — the user says the CPM repository is theirs and they have developed it for months.
