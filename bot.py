@@ -1222,9 +1222,6 @@ def ana_menu_klavye(lang: str, font_id: str = 'normal') -> InlineKeyboardMarkup:
         [
             InlineKeyboardButton('🚗 ARABA MENÜSÜ', callback_data='menu_araba')
         ],
-        [
-            InlineKeyboardButton('🚗 CPM (Car Parking Multiplayer)', callback_data='menu_cpm')
-        ],
     ]
     return InlineKeyboardMarkup(klavye)
 
@@ -5940,7 +5937,7 @@ async def handle_callbacks(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
     # Akinator callback'leri kendi sonuçlarına göre cevap verir; diğerleri
     # burada tek seferde onaylanır.
-    if not query.data.startswith(('aki_baslat', 'aki_play_', 'aki_win_', 'mar_', 'cpm_king_rank')):
+    if not query.data.startswith(('aki_baslat', 'aki_play_', 'aki_win_', 'mar_')):
         await query.answer()
 
     # ── Her buton basışını logla ──────────────────────────────
@@ -5951,7 +5948,6 @@ async def handle_callbacks(update: Update, context: ContextTypes.DEFAULT_TYPE):
             _cb_etiket = {
                 'menu_fun': '🎮 Eğlence Menüsü', 'menu_admin': '👑 Admin', 'menu_siber_guvenlik': '🛡️ Siber Güvenlik',
                 'menu_azr_special': '⭐ AZR Özel', 'menu_pro_araclar': '⚡ Pro Araçlar',
-                'menu_cpm': '🚗 CPM (Car Parking Multiplayer)', 'cpm_king_rank': '👑 CPM King Rank',
                 'menu_video_olusturucu': '🎬 Video Editör', 'menu_telefon_fiyatlari': '📱 Telefon Fiyatları',
                 'menu_ip_sorgu': '🌐 IP Sorgu', 'menu_hatirlat': '⏰ Hatırlatıcı',
                 'osint_menu': '🔎 OSINT Merkezi', 'osint_domain': '🏢 OSINT Domain Araştır',
@@ -6056,20 +6052,6 @@ async def handle_callbacks(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif query.data == 'menu_admin':
         context.user_data['durum'] = 'admin_mesaj_bekliyor'
         await query.edit_message_text(strings['ask_admin_msg'], parse_mode='Markdown')
-    elif query.data == 'menu_cpm':
-        context.user_data['mevcut_kategori'] = '🚗 CPM (Car Parking Multiplayer)'
-        cpm_klavye = [
-            [InlineKeyboardButton('👑 King Rank', callback_data='cpm_king_rank')],
-            [InlineKeyboardButton(strings['btn_back'], callback_data='go_home')]
-        ]
-        await query.edit_message_text(
-            "🚗 **CPM (CAR PARKING MULTIPLAYER)**\n\n"
-            "Şimdilik bu bölümde yalnızca King Rank kategorisi bulunuyor.",
-            reply_markup=InlineKeyboardMarkup(cpm_klavye),
-            parse_mode='Markdown'
-        )
-    elif query.data == 'cpm_king_rank':
-        await query.answer("Yakında kullanımına sunulacak.", show_alert=True)
     elif query.data == 'menu_fun':
         context.user_data['mevcut_kategori'] = '🎮 Eğlence'
         fun_klavye = [
